@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>BAMA COFFEE — Experience the Art of Coffee</title>
+<meta name="claude:search" content="Promotional website for BAMA COFFEE, a luxury coffee brand. Visitors browse the story, menu, offers, gallery, reviews and contact form. Brown and white minimalist design with a latte-art hero, floating coffee beans and scroll animations. Similar to a specialty roastery or café landing page.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="BAMA COFFEE: exceptional coffee, rich flavors and unforgettable moments.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Jost:wght@300;400;500&family=Noto+Sans+Ethiopic:wght@300;400;500&family=Noto+Serif+Ethiopic:wght@400;500&display=swap">
+<style>
+:root{
+  --bg:#fffdfb; --alt:#f6efe8; --ink:#2a1810; --mute:#7a6355; --line:#e6d9cd;
+  --brown:#5c3a24; --caramel:#b07d52; --espresso:#1f120c; --on-dark:#f6efe8; --card:#fff;
+  --serif:"Bodoni Moda","Didot","Playfair Display",Georgia,serif;
+  --sans:"Jost","Helvetica Neue",Arial,sans-serif;
+  --ease:cubic-bezier(.22,.8,.2,1);
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#1a100b; --alt:#22150f; --ink:#f6efe8; --mute:#b9a493; --line:#3a2a20; --card:#27190f; color-scheme:dark;}}
+:root[data-theme="dark"]{--bg:#1a100b; --alt:#22150f; --ink:#f6efe8; --mute:#b9a493; --line:#3a2a20; --card:#27190f; color-scheme:dark;}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{background:var(--bg);color:var(--ink);font:300 1.0625rem/1.7 var(--sans);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--espresso)}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.08;letter-spacing:-.01em}
+h2{font-size:clamp(2.2rem,5vw,3.9rem)}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--caramel);outline-offset:4px}
+.wrap{width:min(1180px,100% - 2.5rem);margin-inline:auto}
+section{padding:clamp(5rem,11vw,9rem) 0;position:relative}
+.sub{color:var(--mute);max-width:46ch;margin-top:1.1rem}
+.head{margin-bottom:clamp(2.5rem,6vw,4.5rem)}
+.btn{display:inline-flex;align-items:center;gap:.6rem;padding:1rem 2rem;border:1px solid currentColor;border-radius:99px;font:400 .95rem var(--sans);letter-spacing:.04em;position:relative;overflow:hidden;isolation:isolate;transition:color .5s var(--ease),border-color .5s var(--ease);cursor:pointer;background:none}
+.btn::before{content:"";position:absolute;inset:0;background:var(--on-dark);transform:translateY(101%);transition:transform .55s var(--ease);z-index:-1;border-radius:inherit}
+.btn:hover::before{transform:none}
+.btn.fill{background:var(--on-dark);color:var(--espresso);border-color:var(--on-dark)}
+.btn.fill::before{background:var(--caramel)}
+.btn:hover{color:var(--espresso)}
+.btn.fill:hover{color:#fff;border-color:var(--caramel)}
+.btn.dk{color:var(--ink)} .btn.dk::before{background:var(--espresso)} .btn.dk:hover{color:var(--on-dark);border-color:var(--espresso)}
+
+/* curtain */
+#curtain{position:fixed;inset:0;background:var(--espresso);z-index:100;display:grid;place-items:center;color:var(--on-dark);font:italic 400 1.6rem var(--serif);letter-spacing:.3em}
+/* nav */
+nav{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:50;padding:1.4rem 0;transition:padding .5s var(--ease),background .5s,backdrop-filter .5s,transform .6s var(--ease);color:var(--on-dark)}
+nav.solid{padding:.8rem 0;background:rgba(31,18,12,.88);backdrop-filter:blur(14px)}
+nav.hide{transform:translateY(-110%)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between}
+.logo{font:500 1.35rem var(--serif);letter-spacing:.22em}
+.links{display:flex;gap:2rem;list-style:none;font-size:.9rem;letter-spacing:.05em}
+.links a{position:relative;padding:.3rem 0;opacity:.85;transition:opacity .3s}
+.links a::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:100%;background:var(--caramel);transform:scaleX(0);transform-origin:right;transition:transform .5s var(--ease)}
+.links a:hover{opacity:1}.links a:hover::after{transform:scaleX(1);transform-origin:left}
+.burger{display:none;background:none;border:0;color:inherit;width:44px;height:44px;cursor:pointer;position:relative}
+.burger i{position:absolute;left:10px;right:10px;height:1.5px;background:currentColor;transition:transform .4s var(--ease),top .4s var(--ease)}
+.burger i:nth-child(1){top:16px}.burger i:nth-child(2){top:26px}
+.burger[aria-expanded=true] i:nth-child(1){top:21px;transform:rotate(45deg)}
+.burger[aria-expanded=true] i:nth-child(2){top:21px;transform:rotate(-45deg)}
+
+/* hero */
+.hero{min-height:100svh;background:radial-gradient(80% 70% at 72% 48%,#4a2c1b 0,var(--espresso) 70%);color:var(--on-dark);display:flex;align-items:center;overflow:hidden;padding:8rem 0 5rem}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:3rem;align-items:center;position:relative;z-index:2}
+.hero h1{font-size:clamp(2.9rem,7.2vw,6.2rem);margin:1.2rem 0 1.6rem}
+.hero h1 span{display:block;overflow:hidden;padding-bottom:.08em}
+.hero h1 em{display:block;font-style:italic}
+.brand{font-size:.85rem;letter-spacing:.5em;color:var(--caramel)}
+.hero p{max-width:44ch;color:#d9c8b8}
+.cta{display:flex;flex-wrap:wrap;gap:1rem;margin-top:2.4rem}
+.stage{position:relative;aspect-ratio:1;width:min(100%,540px);justify-self:center}
+.stage svg.cup{width:100%;height:100%;filter:drop-shadow(0 50px 60px rgba(0,0,0,.55))}
+.glow{position:absolute;inset:8%;border-radius:50%;border:1px solid rgba(176,125,82,.35)}
+.glow.b{inset:-4%;border-color:rgba(176,125,82,.15)}
+.bean{position:absolute;width:var(--s);color:var(--caramel);will-change:transform;z-index:1;opacity:.9}
+.scroll{position:absolute;left:50%;bottom:1.6rem;width:1px;height:54px;background:linear-gradient(var(--caramel),transparent);transform-origin:top;animation:drip 2.4s var(--ease) infinite;z-index:2}
+@keyframes drip{0%{transform:scaleY(0)}60%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+
+/* about */
+.about .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(2rem,7vw,6rem);align-items:center}
+.frame{position:relative;aspect-ratio:4/5;border-radius:220px 220px 6px 6px;overflow:hidden;background:linear-gradient(160deg,#6b4429,#2a1810)}
+.frame .in{position:absolute;inset:-12% 0;display:grid;place-items:center}
+.frame svg{width:78%}
+.about p+p{margin-top:1.2rem}
+.about p{color:var(--mute);max-width:52ch}
+.stats{display:flex;gap:3rem;margin-top:2.4rem;border-top:1px solid var(--line);padding-top:1.8rem}
+.stats b{display:block;font:400 2.6rem/1 var(--serif);color:var(--brown)}
+.stats span{font-size:.9rem;color:var(--mute)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .stats b{color:var(--caramel)}}
+
+/* menu */
+.menu{background:var(--alt)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.card{background:var(--card);padding:2.2rem 2rem 2rem;border:1px solid var(--line);border-radius:4px;position:relative;overflow:hidden;transition:transform .7s var(--ease),box-shadow .7s var(--ease),border-color .5s}
+.card::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--caramel);transform:scaleX(0);transform-origin:left;transition:transform .7s var(--ease)}
+.card:hover{transform:translateY(-8px);box-shadow:0 30px 50px -28px rgba(42,24,16,.45);border-color:var(--caramel)}
+.card:hover::after{transform:scaleX(1)}
+.card svg{width:64px;height:64px;color:var(--caramel);margin-bottom:1.4rem;transition:transform .8s var(--ease)}
+.card:hover svg{transform:rotate(18deg) scale(1.08)}
+.card h3{font-size:1.65rem}
+.card p{color:var(--mute);font-size:.98rem;margin:.6rem 0 1.4rem}
+.price{font:500 1.05rem var(--serif);color:var(--brown)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .price{color:var(--caramel)}}
+
+/* offers */
+.offers{background:var(--espresso);color:var(--on-dark)}
+.offers .sub{color:#c9b6a5}
+.deals{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid rgba(246,239,232,.16)}
+.deal{padding:2.6rem 2.2rem;border-right:1px solid rgba(246,239,232,.16);transition:background .6s var(--ease)}
+.deal:last-child{border:0}
+.deal:hover{background:rgba(176,125,82,.12)}
+.deal b{display:block;font:400 clamp(2.4rem,4.4vw,3.6rem)/1 var(--serif);color:var(--caramel);margin-bottom:1rem}
+.deal h3{font-size:1.4rem;margin-bottom:.5rem}
+.deal p{color:#c9b6a5;font-size:.97rem}
+
+/* why */
+.why .grid{grid-template-columns:repeat(4,1fr);gap:2.5rem}
+.why h3{font-size:1.45rem;margin:1.2rem 0 .5rem}
+.why p{color:var(--mute);font-size:.97rem}
+.why .ic{width:54px;height:54px;border-radius:50%;border:1px solid var(--caramel);display:grid;place-items:center;color:var(--caramel);transition:background .5s,color .5s}
+.why div:hover .ic{background:var(--caramel);color:#fff}
+.why .ic svg{width:24px;height:24px}
+
+/* gallery */
+.gallery{background:var(--alt)}
+.mosaic{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:clamp(130px,17vw,230px);gap:1rem}
+.tile{overflow:hidden;position:relative;border-radius:4px;background:var(--g)}
+.tile .in{position:absolute;inset:-14% 0;display:grid;place-items:center}
+.tile svg{width:62%;max-height:80%;transition:transform 1.4s var(--ease)}
+.tile:hover svg{transform:scale(1.1) rotate(6deg)}
+.tile span{position:absolute;left:1.1rem;bottom:.9rem;color:var(--on-dark);font:italic 1.1rem var(--serif)}
+.t1{grid-column:span 5;grid-row:span 2}.t2{grid-column:span 4}.t3{grid-column:span 3}
+.t4{grid-column:span 3}.t5{grid-column:span 4}.t6{grid-column:span 5}
+
+/* reviews */
+.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:3rem}
+blockquote{border-top:1px solid var(--line);padding-top:1.8rem}
+blockquote p{font:italic 400 1.4rem/1.45 var(--serif)}
+blockquote footer{margin-top:1.4rem;color:var(--mute);font-size:.92rem}
+.stars{color:var(--caramel);letter-spacing:.2em;margin-bottom:1rem;font-size:.9rem}
+
+/* contact */
+.contact{background:var(--espresso);color:var(--on-dark)}
+.contact .wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,7vw,6rem)}
+.info{margin-top:2.4rem;display:grid;gap:1.4rem;color:#c9b6a5}
+.info b{display:block;color:var(--on-dark);font-weight:400}
+form{display:grid;gap:1.6rem;align-content:start}
+label{display:block;font-size:.88rem;color:#c9b6a5;margin-bottom:.3rem}
+input,textarea{width:100%;background:none;border:0;border-bottom:1px solid rgba(246,239,232,.3);color:var(--on-dark);font:300 1.05rem var(--sans);padding:.6rem 0;border-radius:0;transition:border-color .4s}
+input:focus,textarea:focus{outline:0;border-color:var(--caramel)}
+textarea{resize:vertical;min-height:90px}
+.ok{color:var(--caramel);font-family:var(--serif);font-style:italic;font-size:1.15rem;min-height:1.6em}
+footer.site{background:#150b07;color:#a8917f;text-align:center;padding:2rem 1rem;font-size:.88rem}
+
+@media (max-width:900px){
+  .links{position:fixed;inset:0;background:var(--espresso);flex-direction:column;justify-content:center;align-items:center;gap:1.6rem;font:400 2rem var(--serif);transform:translateY(-100%);transition:transform .7s var(--ease);visibility:hidden}
+  .links.open{transform:none;visibility:visible}
+  .burger{display:block;z-index:2}
+  nav{z-index:55} .hero .wrap,.about .wrap,.contact .wrap{grid-template-columns:1fr}
+  .stage{width:min(80%,380px);order:-1}.hero{padding-top:6.5rem}
+  .grid,.why .grid,.deals,.quotes{grid-template-columns:1fr 1fr}
+  .deals{border:0;gap:1rem}.deal{border:1px solid rgba(246,239,232,.16)}
+  .frame{max-width:420px}
+}
+@media (max-width:600px){
+  .grid,.why .grid,.deals,.quotes{grid-template-columns:1fr}
+  .mosaic{grid-template-columns:repeat(2,1fr)}.tile{grid-column:span 1!important;grid-row:span 1!important}.t1{grid-column:span 2!important}
+  .stats{gap:1.6rem}
+}
+.lang-btn{background:none;border:1px solid rgba(246,239,232,.45);color:inherit;border-radius:99px;padding:.3rem 1rem;font:400 .85rem var(--sans);letter-spacing:.04em;cursor:pointer;transition:background .4s var(--ease),color .4s var(--ease)}
+.lang-btn:hover{background:var(--on-dark);color:var(--espresso)}
+html[lang="am"]{--serif:"Noto Serif Ethiopic","Bodoni Moda",Georgia,serif;--sans:"Noto Sans Ethiopic","Jost",Arial,sans-serif}
+html[lang="am"] body{line-height:1.85}
+html[lang="am"] h1,html[lang="am"] h2,html[lang="am"] h3{line-height:1.3;letter-spacing:0}
+html[lang="am"] .hero h1{font-size:clamp(2.3rem,5.4vw,4.6rem)}
+html[lang="am"] .hero h1 em,html[lang="am"] blockquote p,html[lang="am"] .tile span,html[lang="am"] .ok{font-style:normal}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01ms!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div id="curtain" aria-hidden="true">BAMA</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <radialGradient id="crema" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#c8905c"/><stop offset=".6" stop-color="#8a5532"/><stop offset="1" stop-color="#4b2a17"/></radialGradient>
+    <linearGradient id="porc" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e4d6c8"/></linearGradient>
+    <symbol id="bean" viewBox="0 0 40 60"><ellipse cx="20" cy="30" rx="17" ry="27" fill="currentColor"/><path d="M20 4C9 20 31 40 20 56" fill="none" stroke="#1f120c" stroke-width="3" stroke-linecap="round" opacity=".8"/></symbol>
+    <symbol id="latte" viewBox="0 0 400 400">
+      <circle cx="200" cy="200" r="190" fill="url(#porc)"/><circle cx="200" cy="200" r="150" fill="#d8c8b8"/>
+      <circle cx="200" cy="200" r="132" fill="#fff"/><circle cx="200" cy="200" r="112" fill="url(#crema)"/>
+      <g fill="#f6e7d4"><path d="M200 112c40 28 44 70 0 96-44-26-40-68 0-96z"/><path d="M200 168c46 18 54 56 0 84-54-28-46-66 0-84z" opacity=".95"/><path d="M200 222c36 14 40 44 0 70-40-26-36-56 0-70z"/></g>
+      <path d="M200 112V300" stroke="#8a5532" stroke-width="3" stroke-linecap="round"/>
+      <path d="M382 200c34-20 34 20 0 20" fill="none" stroke="#e4d6c8" stroke-width="10" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-cup" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 24h38v12a16 16 0 0 1-16 16h-6A16 16 0 0 1 10 36z"/><path d="M48 28h4a6 6 0 0 1 0 14h-6"/><path d="M20 8c-3 4 3 6 0 10M30 8c-3 4 3 6 0 10M40 8c-3 4 3 6 0 10"/></g></symbol>
+    <symbol id="i-leaf" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19C5 9 11 4 20 4c0 9-5 15-15 15zM5 19l8-8"/></g></symbol>
+    <symbol id="i-flame" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c1 4 6 6 6 11a6 6 0 0 1-12 0c0-3 2-4 3-6 1 1 1 2 2 2 1-2 1-4 1-7z"/></g></symbol>
+    <symbol id="i-hand" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.5A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11z"/></g></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="10" r="3"/><path d="M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11z"/></g></symbol>
+  </defs>
+</svg>
+
+<nav id="nav">
+  <div class="wrap">
+    <a href="#home" class="logo" aria-label="BAMA COFFEE home">BAMA</a>
+    <button class="burger" aria-label="Menu" aria-expanded="false"><i></i><i></i></button>
+    <ul class="links" id="links">
+      <li><a href="#home">Home</a></li><li><a href="#about">About</a></li><li><a href="#menu">Menu</a></li>
+      <li><a href="#offers">Offers</a></li><li><a href="#why">Why Us</a></li><li><a href="#gallery">Gallery</a></li>
+      <li><a href="#reviews">Reviews</a></li><li><a href="#contact">Contact</a></li>
+      <li><button class="lang-btn" id="lang" type="button" aria-label="Switch language">አማ</button></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="home">
+  <svg class="bean" style="--s:46px;top:14%;left:6%" data-f="1" viewBox="0 0 40 60"><use href="#bean"/></svg>
+  <svg class="bean" style="--s:30px;top:68%;left:12%;opacity:.55" data-f="2" viewBox="0 0 40 60"><use href="#bean"/></svg>
+  <svg class="bean" style="--s:58px;top:20%;right:5%" data-f="3" viewBox="0 0 40 60"><use href="#bean"/></svg>
+  <svg class="bean" style="--s:34px;bottom:12%;right:12%;opacity:.6" data-f="4" viewBox="0 0 40 60"><use href="#bean"/></svg>
+  <svg class="bean" style="--s:24px;top:44%;left:46%;opacity:.4" data-f="5" viewBox="0 0 40 60"><use href="#bean"/></svg>
+  <div class="wrap">
+    <div>
+      <div class="brand" data-h>BAMA COFFEE</div>
+      <h1 aria-label="Experience the Art of Coffee."><span><em data-hl>Experience</em></span><span><em data-hl>the Art of Coffee.</em></span></h1>
+      <p data-h>Discover exceptional coffee, rich flavors, and unforgettable moments. Every cup is crafted with passion and quality.</p>
+      <div class="cta" data-h>
+        <a class="btn fill" href="#menu">Explore Our Menu</a>
+        <a class="btn" href="#about">Discover Our Story</a>
+      </div>
+    </div>
+    <div class="stage" data-hs>
+      <div class="glow b"></div><div class="glow"></div>
+      <svg class="cup" id="cup" viewBox="0 0 400 400" role="img" aria-label="A cup of latte with rosetta art"><use href="#latte"/></svg>
+    </div>
+  </div>
+  <div class="scroll" aria-hidden="true"></div>
+</header>
+
+<section class="about" id="about">
+  <div class="wrap">
+    <div class="frame" data-r><div class="in" data-p="-9"><svg viewBox="0 0 400 400"><use href="#latte"/></svg></div></div>
+    <div>
+      <h2 data-r>Slow roasted.<br>Carefully poured.</h2>
+      <p data-r style="margin-top:1.6rem">BAMA COFFEE began with a simple belief: a cup of coffee deserves the same care as a fine meal. We work with growers we know by name and buy only the beans that meet our standard.</p>
+      <p data-r>Every batch is roasted in small lots, rested, and brewed by baristas who treat each pour as a craft. The result is coffee that is rich, balanced, and worth slowing down for.</p>
+      <div class="stats" data-r>
+        <div><b>12</b><span>Single-origin beans</span></div>
+        <div><b>48h</b><span>From roast to cup</span></div>
+        <div><b>100%</b><span>Ethically sourced</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="menu" id="menu">
+  <div class="wrap">
+    <div class="head"><h2 data-r>Our coffee menu</h2><p class="sub" data-r>A short, considered selection. Each drink is made to order with freshly ground beans.</p></div>
+    <div class="grid">
+      <article class="card" data-r><svg><use href="#i-cup"/></svg><h3>Signature Espresso</h3><p>A deep, syrupy shot with notes of dark chocolate and toasted hazelnut.</p><span class="price">ETB 80</span></article>
+      <article class="card" data-r><svg><use href="#i-cup"/></svg><h3>Velvet Latte</h3><p>Silky steamed milk poured over espresso, finished with delicate latte art.</p><span class="price">ETB 130</span></article>
+      <article class="card" data-r><svg><use href="#i-cup"/></svg><h3>Bama Cappuccino</h3><p>Equal parts espresso, milk, and airy foam, dusted with raw cocoa.</p><span class="price">ETB 120</span></article>
+      <article class="card" data-r><svg><use href="#i-cup"/></svg><h3>Caramel Macchiato</h3><p>Vanilla, steamed milk, espresso, and a ribbon of slow-cooked caramel.</p><span class="price">ETB 150</span></article>
+      <article class="card" data-r><svg><use href="#i-cup"/></svg><h3>Cold Brew</h3><p>Steeped for 18 hours. Smooth, bright, and naturally sweet over ice.</p><span class="price">ETB 140</span></article>
+      <article class="card" data-r><svg><use href="#i-cup"/></svg><h3>Pour-Over Reserve</h3><p>Our rotating single-origin, brewed by hand to bring out floral and fruit notes.</p><span class="price">ETB 170</span></article>
+    </div>
+  </div>
+</section>
+
+<section class="offers" id="offers">
+  <div class="wrap">
+    <div class="head"><h2 data-r>Special offers</h2><p class="sub" data-r>Small rewards for people who love a good cup.</p></div>
+    <div class="deals" data-r>
+      <div class="deal"><b>2 for 1</b><h3>Morning Ritual</h3><p>Buy any latte or cappuccino before 10 AM and get a second one free.</p></div>
+      <div class="deal"><b>20% off</b><h3>Whole Bean Bags</h3><p>Take our roasts home. Enjoy 20% off every 250 g bag, all week.</p></div>
+      <div class="deal"><b>Free</b><h3>Pastry Pairing</h3><p>Add a fresh pastry to any pour-over reserve at no extra charge.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="why" id="why">
+  <div class="wrap">
+    <div class="head"><h2 data-r>Why choose BAMA</h2></div>
+    <div class="grid">
+      <div data-r><span class="ic"><svg><use href="#i-leaf"/></svg></span><h3>Traceable beans</h3><p>Every bag tells you the farm, the altitude, and the harvest.</p></div>
+      <div data-r><span class="ic"><svg><use href="#i-flame"/></svg></span><h3>Small-batch roasting</h3><p>Roasted in limited lots so flavor is always at its peak.</p></div>
+      <div data-r><span class="ic"><svg><use href="#i-cup"/></svg></span><h3>Expert baristas</h3><p>Trained for precision, so every cup tastes the way it should.</p></div>
+      <div data-r><span class="ic"><svg><use href="#i-hand"/></svg></span><h3>Fair partnerships</h3><p>We pay growers above market, because great coffee starts with people.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="gallery" id="gallery">
+  <div class="wrap">
+    <div class="head"><h2 data-r>Coffee gallery</h2><p class="sub" data-r>A look at the moments behind every cup.</p></div>
+    <div class="mosaic">
+      <div class="tile t1" style="--g:linear-gradient(160deg,#7a4f31,#2a1810)" data-r><div class="in" data-p="-8"><svg viewBox="0 0 400 400"><use href="#latte"/></svg></div><span>Rosetta pour</span></div>
+      <div class="tile t2" style="--g:linear-gradient(120deg,#f1e6da,#d8c0a8)" data-r><div class="in" data-p="8"><svg viewBox="0 0 40 60" style="width:22%;color:#5c3a24;transform:rotate(30deg)"><use href="#bean"/></svg><svg viewBox="0 0 40 60" style="width:16%;color:#8a5532;transform:rotate(-20deg);margin-left:-4%"><use href="#bean"/></svg></div><span style="color:#2a1810">Fresh roast</span></div>
+      <div class="tile t3" style="--g:linear-gradient(200deg,#b07d52,#5c3a24)" data-r><div class="in" data-p="-8"><svg viewBox="0 0 400 400" style="transform:rotate(90deg)"><use href="#latte"/></svg></div><span>Morning light</span></div>
+      <div class="tile t4" style="--g:linear-gradient(160deg,#2a1810,#4a2c1b)" data-r><div class="in" data-p="8"><svg viewBox="0 0 40 60" style="width:30%;color:#b07d52"><use href="#bean"/></svg></div><span>Single origin</span></div>
+      <div class="tile t5" style="--g:linear-gradient(120deg,#6b4429,#3a2214)" data-r><div class="in" data-p="-8"><svg viewBox="0 0 400 400" style="transform:rotate(-40deg)"><use href="#latte"/></svg></div><span>The barista’s craft</span></div>
+      <div class="tile t6" style="--g:linear-gradient(120deg,#fff,#eadccd)" data-r><div class="in" data-p="8"><svg viewBox="0 0 400 400" style="transform:rotate(20deg)"><use href="#latte"/></svg></div><span style="color:#2a1810">Slow afternoons</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="reviews">
+  <div class="wrap">
+    <div class="head"><h2 data-r>Kind words</h2></div>
+    <div class="quotes">
+      <blockquote data-r><div class="stars">★★★★★</div><p>“The best latte I’ve had in years. Smooth, balanced, and beautifully made.”</p><footer>Selam T., regular since 2024</footer></blockquote>
+      <blockquote data-r><div class="stars">★★★★★</div><p>“I came for the pour-over and stayed for the atmosphere. It feels like a ritual.”</p><footer>Daniel M., coffee enthusiast</footer></blockquote>
+      <blockquote data-r><div class="stars">★★★★★</div><p>“Their whole bean bags make my kitchen smell amazing. Worth every birr.”</p><footer>Hanna A., home brewer</footer></blockquote>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div data-r>
+      <h2>Come say hello</h2>
+      <p class="sub" style="color:#c9b6a5">Visit us, ask about wholesale, or book a tasting for your team.</p>
+      <div class="info">
+        <div><b>Visit</b>Your street address, your city</div>
+        <div><b>Hours</b>Monday to Sunday, 7:00 AM to 9:00 PM</div>
+        <div><b>Write</b>hello@bamacoffee.com</div>
+      </div>
+    </div>
+    <form id="form" data-r>
+      <div><label for="n">Your name</label><input id="n" required autocomplete="name"></div>
+      <div><label for="e">Email</label><input id="e" type="email" required autocomplete="email"></div>
+      <div><label for="m">Message</label><textarea id="m" required></textarea></div>
+      <div><button class="btn fill" type="submit">Send message</button></div>
+      <p class="ok" id="ok" role="status"></p>
+    </form>
+  </div>
+</section>
+
+<footer class="site">© 2026 BAMA COFFEE. Crafted with passion.</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+(function(){
+  var $=function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
+  var curtain=document.getElementById('curtain'), nav=document.getElementById('nav');
+  var burger=$('.burger')[0], links=document.getElementById('links');
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* mobile menu */
+  function toggle(open){burger.setAttribute('aria-expanded',open);links.classList.toggle('open',open);document.body.style.overflow=open?'hidden':''}
+  burger.addEventListener('click',function(){toggle(burger.getAttribute('aria-expanded')!=='true')});
+  $('a',links).forEach(function(a){a.addEventListener('click',function(){toggle(false)})});
+
+  /* nav state: solid after hero start, hide on scroll down */
+  var last=0;
+  addEventListener('scroll',function(){
+    var y=scrollY;nav.classList.toggle('solid',y>60);
+    nav.classList.toggle('hide',y>last&&y>500&&burger.getAttribute('aria-expanded')!=='true');last=y;
+  },{passive:true});
+
+  /* form */
+  document.getElementById('form').addEventListener('submit',function(e){
+    e.preventDefault();document.getElementById('ok').textContent=(document.documentElement.lang==='am'?'እናመሰግናለን። በቅርቡ እናገኝዎታለን።':'Thank you. We’ll be in touch shortly.');this.reset();
+  });
+
+  /* language: English / Amharic */
+  var AM={'Home':'መነሻ','About':'ስለ እኛ','Menu':'ምናሌ','Offers':'ቅናሾች','Why Us':'ለምን እኛ','Gallery':'ማዕከለ ሥዕል','Reviews':'አስተያየቶች','Contact':'አግኙን',
+  'Experience':'የቡናን ጥበብ','the Art of Coffee.':'ይለማመዱ።',
+  'Discover exceptional coffee, rich flavors, and unforgettable moments. Every cup is crafted with passion and quality.':'ልዩ ቡና፣ ጥልቅ ጣዕም እና የማይረሱ ጊዜያትን ያግኙ። እያንዳንዱ ስኒ በፍቅር እና በጥራት ይዘጋጃል።',
+  'Explore Our Menu':'ምናሌያችንን ይመልከቱ','Discover Our Story':'ታሪካችንን ይወቁ',
+  'Slow roasted.':'ቀስ ብሎ የተጠበሰ።','Carefully poured.':'በጥንቃቄ የተቀዳ።',
+  'BAMA COFFEE began with a simple belief: a cup of coffee deserves the same care as a fine meal. We work with growers we know by name and buy only the beans that meet our standard.':'BAMA COFFEE የጀመረው በአንድ ቀላል እምነት ነው፤ አንድ ስኒ ቡና እንደ ጥሩ ምግብ ተመሳሳይ እንክብካቤ ይገባዋል። በስም ከምናውቃቸው አምራቾች ጋር እንሠራለን፤ የምንገዛውም ደረጃችንን የሚያሟሉ ፍሬዎችን ብቻ ነው።',
+  'Every batch is roasted in small lots, rested, and brewed by baristas who treat each pour as a craft. The result is coffee that is rich, balanced, and worth slowing down for.':'እያንዳንዱ ጭነት በአነስተኛ መጠን ይጠበሳል፣ ያርፋል፣ ከዚያም እያንዳንዱን ስኒ እንደ ጥበብ በሚያዘጋጁ ባሪስታዎች ይፈላል። ውጤቱም ጊዜ ወስዶ ለመጠጣት የሚገባ ጥልቅና ሚዛናዊ ቡና ነው።',
+  'Single-origin beans':'ነጠላ መነሻ ፍሬዎች','48h':'48 ሰዓት','From roast to cup':'ከመጠበስ እስከ ስኒ','Ethically sourced':'በሥነ ምግባር የተገኘ',
+  'Our coffee menu':'የቡና ምናሌያችን','A short, considered selection. Each drink is made to order with freshly ground beans.':'አጭር እና በጥንቃቄ የተመረጠ ዝርዝር። እያንዳንዱ መጠጥ በትዕዛዝ በአዲስ በተፈጨ ፍሬ ይዘጋጃል።',
+  'Signature Espresso':'ልዩ ኤስፕሬሶ','A deep, syrupy shot with notes of dark chocolate and toasted hazelnut.':'ጥቁር ቸኮሌት እና የተቆላ ሃዘልነት ጣዕም ያለው ጥልቅና ወፍራም ሾት።',
+  'Velvet Latte':'ቬልቬት ላቴ','Silky steamed milk poured over espresso, finished with delicate latte art.':'በኤስፕሬሶ ላይ የተቀዳ ለስላሳ የተነፋ ወተት፣ በሚያምር የላቴ ጥበብ የተጠናቀቀ።',
+  'Bama Cappuccino':'ባማ ካፑቺኖ','Equal parts espresso, milk, and airy foam, dusted with raw cocoa.':'እኩል ክፍል ኤስፕሬሶ፣ ወተት እና ቀላል አረፋ፣ በካካዎ የተነሰነሰ።',
+  'Caramel Macchiato':'ካራሜል ማኪያቶ','Vanilla, steamed milk, espresso, and a ribbon of slow-cooked caramel.':'ቫኒላ፣ የተነፋ ወተት፣ ኤስፕሬሶ እና ቀስ ብሎ የተሰራ የካራሜል ፈትል።',
+  'Cold Brew':'ቀዝቃዛ ቡና','Steeped for 18 hours. Smooth, bright, and naturally sweet over ice.':'ለ18 ሰዓት የተነከረ። ለስላሳ፣ ብሩህ እና በበረዶ ላይ በተፈጥሮ ጣፋጭ።',
+  'Pour-Over Reserve':'ፓወር-ኦቨር ሪዘርቭ','Our rotating single-origin, brewed by hand to bring out floral and fruit notes.':'በየጊዜው የሚቀያየር ነጠላ መነሻ ቡናችን፣ የአበባና የፍራፍሬ ጣዕሞችን ለማውጣት በእጅ የተፈላ።',
+  'ETB 80':'80 ብር','ETB 130':'130 ብር','ETB 120':'120 ብር','ETB 150':'150 ብር','ETB 140':'140 ብር','ETB 170':'170 ብር',
+  'Special offers':'ልዩ ቅናሾች','Small rewards for people who love a good cup.':'ጥሩ ስኒ ለሚወዱ ሰዎች ትናንሽ ሽልማቶች።',
+  '2 for 1':'2 በ1','Morning Ritual':'የማለዳ ሥነ ሥርዓት','Buy any latte or cappuccino before 10 AM and get a second one free.':'ከጠዋቱ 10:00 በፊት ማንኛውንም ላቴ ወይም ካፑቺኖ ሲገዙ ሁለተኛውን በነፃ ያግኙ።',
+  '20% off':'20% ቅናሽ','Whole Bean Bags':'ሙሉ ፍሬ ቡና ከረጢቶች','Take our roasts home. Enjoy 20% off every 250 g bag, all week.':'የተጠበሰ ቡናችንን ወደ ቤት ይውሰዱ። በየሳምንቱ በእያንዳንዱ 250 ግራም ከረጢት 20% ቅናሽ ያግኙ።',
+  'Free':'ነፃ','Pastry Pairing':'ከኬክ ጋር','Add a fresh pastry to any pour-over reserve at no extra charge.':'ወደ ማንኛውም ፓወር-ኦቨር ሪዘርቭ አዲስ ኬክ ያለ ተጨማሪ ክፍያ ይጨምሩ።',
+  'Why choose BAMA':'ለምን ባማን ይመርጣሉ','Traceable beans':'ምንጩ የሚታወቅ ፍሬ','Every bag tells you the farm, the altitude, and the harvest.':'እያንዳንዱ ከረጢት እርሻውን፣ ከፍታውን እና የመከር ወቅቱን ይነግርዎታል።',
+  'Small-batch roasting':'አነስተኛ መጠን መጥበስ','Roasted in limited lots so flavor is always at its peak.':'ጣዕሙ ሁልጊዜ ከፍተኛ እንዲሆን በተወሰነ መጠን ይጠበሳል።',
+  'Expert baristas':'ባለሙያ ባሪስታዎች','Trained for precision, so every cup tastes the way it should.':'ለትክክለኛነት የሰለጠኑ፣ ስለዚህ እያንዳንዱ ስኒ መሆን እንዳለበት ይጣፍጣል።',
+  'Fair partnerships':'ፍትሐዊ አጋርነት','We pay growers above market, because great coffee starts with people.':'ታላቅ ቡና በሰዎች ስለሚጀምር አምራቾችን ከገበያ ዋጋ በላይ እንከፍላለን።',
+  'Coffee gallery':'የቡና ማዕከለ ሥዕል','A look at the moments behind every cup.':'ከእያንዳንዱ ስኒ በስተጀርባ ያሉ ጊዜያት።',
+  'Rosetta pour':'የሮዜታ አቀዳድ','Fresh roast':'አዲስ ጥብስ','Morning light':'የማለዳ ብርሃን','Single origin':'ነጠላ መነሻ','The barista’s craft':'የባሪስታ ጥበብ','Slow afternoons':'ዘገምተኛ ከሰዓቶች',
+  'Kind words':'መልካም ቃላት',
+  '“The best latte I’ve had in years. Smooth, balanced, and beautifully made.”':'“በዓመታት ውስጥ የጠጣሁት ምርጥ ላቴ። ለስላሳ፣ ሚዛናዊ እና በሚያምር ሁኔታ የተሰራ።”',
+  '“I came for the pour-over and stayed for the atmosphere. It feels like a ritual.”':'“ለፓወር-ኦቨሩ መጣሁ፣ ለድባቡ ቆየሁ። እንደ ሥነ ሥርዓት ይሰማል።”',
+  '“Their whole bean bags make my kitchen smell amazing. Worth every birr.”':'“የሙሉ ፍሬ ከረጢታቸው ወጥ ቤቴን አስደናቂ መዓዛ ያደርገዋል። የከፈልኩት ብር ሁሉ ይገባዋል።”',
+  'Selam T., regular since 2024':'ሰላም ት.፣ ከ2024 ጀምሮ ደንበኛ','Daniel M., coffee enthusiast':'ዳንኤል መ.፣ የቡና አፍቃሪ','Hanna A., home brewer':'ሃና አ.፣ በቤት ቡና የምታፈላ',
+  'Come say hello':'ጎራ ይበሉ','Visit us, ask about wholesale, or book a tasting for your team.':'ይጎብኙን፣ ስለ ጅምላ ሽያጭ ይጠይቁ፣ ወይም ለቡድንዎ የቡና ቅምሻ ያስይዙ።',
+  'Visit':'ይጎብኙ','Your street address, your city':'የጎዳናዎ አድራሻ፣ ከተማዎ','Hours':'የሥራ ሰዓት','Monday to Sunday, 7:00 AM to 9:00 PM':'ከሰኞ እስከ እሁድ፣ ከጠዋቱ 7:00 እስከ ማታ 9:00','Write':'ይጻፉልን',
+  'Your name':'ስምዎ','Email':'ኢሜይል','Message':'መልእክት','Send message':'መልእክት ይላኩ',
+  '© 2026 BAMA COFFEE. Crafted with passion.':'© 2026 BAMA COFFEE። በፍቅር የተዘጋጀ።'};
+  var nodes=[],tw=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:function(n){var p=n.parentNode.nodeName.toLowerCase();return(p==='script'||p==='style'||!n.nodeValue.trim())?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT}}),tn;
+  while((tn=tw.nextNode())){var k=tn.nodeValue.trim();if(AM[k])nodes.push({n:tn,en:tn.nodeValue,am:tn.nodeValue.replace(k,function(){return AM[k]})})}
+  var langBtn=document.getElementById('lang'),h1=$('.hero h1')[0],EN_T=document.title;
+  function setLang(l,anim){
+    var am=l==='am';
+    nodes.forEach(function(o){o.n.nodeValue=am?o.am:o.en});
+    document.documentElement.lang=am?'am':'en';
+    langBtn.textContent=am?'EN':'አማ';
+    langBtn.setAttribute('aria-label',am?'Switch to English':'ወደ አማርኛ ቀይር');
+    h1.setAttribute('aria-label',am?'የቡናን ጥበብ ይለማመዱ።':'Experience the Art of Coffee.');
+    document.title=am?'BAMA COFFEE — የቡናን ጥበብ ይለማመዱ':EN_T;
+    try{localStorage.setItem('bama-lang',l)}catch(e){}
+    if(anim&&!reduce&&document.body.animate)document.body.animate([{opacity:.25},{opacity:1}],{duration:450,easing:'ease-out'});
+    if(window.ScrollTrigger)ScrollTrigger.refresh();
+  }
+  langBtn.addEventListener('click',function(){setLang(document.documentElement.lang==='am'?'en':'am',true)});
+  var saved=null;try{saved=localStorage.getItem('bama-lang')}catch(e){}
+  if(saved==='am')setLang('am',false);
+
+  if(!window.gsap||reduce){curtain.remove();return}
+  gsap.registerPlugin(ScrollTrigger);
+
+  /* page transition: curtain lifts, hero sequence plays once */
+  gsap.set('[data-hl]',{yPercent:110});
+  gsap.set('[data-h]',{y:24,opacity:0});
+  gsap.set('[data-hs]',{scale:.86,opacity:0,rotate:-12});
+  gsap.set('.bean',{opacity:0});
+  var tl=gsap.timeline({defaults:{ease:'power3.out'}});
+  tl.to(curtain.firstChild?curtain:curtain,{duration:.01})
+    .to(curtain,{yPercent:-100,duration:1.1,delay:.5,ease:'power4.inOut',onComplete:function(){curtain.remove()}})
+    .to('[data-hs]',{scale:1,opacity:1,rotate:0,duration:1.8,ease:'expo.out'},'-=.5')
+    .to('[data-hl]',{yPercent:0,duration:1.2,stagger:.14},'-=1.5')
+    .to('[data-h]',{y:0,opacity:1,duration:1,stagger:.12},'-=.9')
+    .to('.bean',{opacity:function(i,t){return t.style.opacity||.9},duration:1.2,stagger:.1},'-=1');
+
+  /* continuous, gentle motion: floating beans + slow cup rotation */
+  $('.bean').forEach(function(b,i){
+    gsap.to(b,{y:'+='+(18+i*5),rotation:(i%2?1:-1)*(25+i*8),duration:4+i*.7,ease:'sine.inOut',yoyo:true,repeat:-1});
+    gsap.to(b,{yPercent:-60*(i+1)*.5,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+  });
+  gsap.to('#cup',{rotation:360,duration:90,ease:'none',repeat:-1});
+  gsap.to('.stage',{yPercent:12,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+
+  /* scroll reveals (one soft rise, staggered by batch) */
+  gsap.set('[data-r]',{y:40,opacity:0});
+  ScrollTrigger.batch('[data-r]',{start:'top 88%',once:true,
+    onEnter:function(els){gsap.to(els,{y:0,opacity:1,duration:1.1,stagger:.1,ease:'power3.out',overwrite:true})}});
+
+  /* parallax inside frames */
+  $('[data-p]').forEach(function(el){
+    var d=parseFloat(el.getAttribute('data-p'));
+    gsap.fromTo(el,{yPercent:-d},{yPercent:d,ease:'none',scrollTrigger:{trigger:el.parentNode,start:'top bottom',end:'bottom top',scrub:true}});
+  });
+
+  /* smooth anchor scrolling with offset */
+  $('a[href^="#"]').forEach(function(a){a.addEventListener('click',function(e){
+    var t=document.querySelector(a.getAttribute('href'));if(!t)return;e.preventDefault();
+    t.scrollIntoView({behavior:'smooth'});history.replaceState(null,'',a.getAttribute('href'));
+  })});
+})();
+</script>
+</body>
+</html>
